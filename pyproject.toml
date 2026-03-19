@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=42"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gcp-security-crew"
+version = "0.1.0"
+description = "CrewAI-based GCP security team: Threat Modeler + GCP Security Expert"
+requires-python = ">=3.11"
+dependencies = [
+    # CrewAI core (with anthropic and mcp extras)
+    "crewai[anthropic,mcp]>=1.11.0",
+    "crewai-tools>=0.38.0",
+    # LLM backend
+    "anthropic>=0.40.0",
+    # MCP — Model Context Protocol SDK (required for MCPServerAdapter + StdioServerParameters)
+    "mcp>=1.0.0",
+    # GCP auth only (no GCP SDK — live GCP access goes via the MCP server)
+    "google-auth>=2.49.0",
+    # Pydantic structured outputs
+    "pydantic>=2.7",
+    # CLI / output
+    "python-dotenv>=1.0",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+# Install the GCP MCP server locally so it can be spawned as a subprocess.
+# Alternatively: run `uvx gcp-mcp` (requires uv) or point GCP_MCP_COMMAND at
+# any other compatible GCP MCP server executable.
+gcp-server = [
+    "gcp-mcp>=0.1.0",
+]
+
+[project.scripts]
+security-crew = "gcp_security_crew.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]

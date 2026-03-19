@@ -1,0 +1,20 @@
+# Environment — never commit secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# macOS
+.DS_Store
+
+# Reports
+report.json
+*.json
+
+# Keys
+keys/
+*.json
